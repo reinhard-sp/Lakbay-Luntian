@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destinations Section | Lakbay Luntian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #1f4d2e;
+      --green-2: #2f7a45;
+      --light-green: #a8d5a2;
+      --pale-green: #e4f2df;
+      --cream: #f6f1e4;
+      --ink: #1d2b22;
+      --muted: #5d6b62;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(31, 77, 46, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .chip {
+      font-family: Poppins, Arial, sans-serif;
+    }
+
+    .destinations-section {
+      min-height: 100vh;
+      padding: 70px 5vw;
+      background: transparent;
+    }
+
+    .destinations-section h1 {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+    }
+
+    .destination-intro {
+      margin: 0 0 28px;
+      color: var(--muted);
+    }
+
+    .destinations-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    #chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 10px 20px;
+      border: 2px solid var(--light-green);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--green);
+      font-size: .9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .chip:hover,
+    .chip.on {
+      border-color: var(--green);
+      background: var(--green);
+      color: #fff;
+    }
+
+    #search {
+      width: min(280px, 100%);
+      min-height: 46px;
+      padding: 12px 14px;
+      border: 2px solid #d8e5d4;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font: 400 .95rem Arial, Helvetica, sans-serif;
+    }
+
+    #search:focus {
+      outline: 0;
+      border-color: var(--green-2);
+      box-shadow: 0 0 0 4px rgba(127, 193, 123, .25);
+    }
+
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .destination-card {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--image) center/cover, var(--fallback);
+      box-shadow: var(--shadow);
+      color: #fff;
+      cursor: pointer;
+      transition: .35s;
+    }
+
+    .destination-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 35%, rgba(10, 35, 20, .88));
+      transition: .35s;
+    }
+
+    .destination-card:hover,
+    .destination-card:focus-visible {
+      transform: translateY(-8px) scale(1.01);
+      outline: 0;
+    }
+
+    .destination-card:hover::before,
+    .destination-card:focus-visible::before {
+      background: linear-gradient(rgba(31, 77, 46, .3), rgba(10, 35, 20, .92));
+    }
+
+    .destination-card-content {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1;
+      padding: 20px;
+    }
+
+    .destination-card h3 {
+      margin: 4px 0 2px;
+      font-size: 1.2rem;
+    }
+
+    .destination-card small {
+      opacity: .85;
+    }
+
+    .destination-card p {
+      max-height: 0;
+      margin: 0;
+      overflow: hidden;
+      opacity: 0;
+      font-size: .88rem;
+      transition: .4s;
+    }
+
+    .destination-card:hover p,
+    .destination-card:focus-visible p {
+      max-height: 90px;
+      margin-top: 6px;
+      opacity: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--light-green);
+      color: var(--green);
+      font: 700 .7rem Poppins, Arial, sans-serif;
+    }
+
+    #none {
+      margin-top: 24px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .destinations-section { padding: 48px 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="destinations-section" id="destinations">
+    <div class="destinations-wrap">
+  
+      <div class="filters">
+        <div id="chips" aria-label="Filter destinations"></div>
+        <input id="search" type="search" placeholder="Search destinations..." aria-label="Search destinations">
+      </div>
+
+      <div class="destination-grid" id="dgrid"></div>
+      <p id="none" hidden>No destinations match. Try another search.</p>
+    </div>
+  </section>
+
+  <script>
+    'use strict';
+
+    const destinations = [
+      { name: 'Misty Heights PH', region: 'Marilog District, Davao City', category: 'eco', image: 'Eco-stays & Glamping/Misty Heights 1.jpg', description: 'Geodesic domes, bamboo houses, and cabin tents above the sea of clouds.' },
+      { name: 'Mt. Megatong', region: 'Davao del Norte', category: 'land', image: 'Land Adventures/Davao del Norte 1.jfif', description: 'A rewarding trek with sweeping ridge views and cool mountain air.' },
+      { name: 'Mt. Apo', region: 'Davao del Sur', category: 'land', image: 'Land Adventures/Davao del Sur 1.jfif', description: 'The Philippines\' highest peak and a bucket-list climb.' },
+      { name: 'Kawasan Falls', region: 'Cebu', category: 'land', image: 'Land Adventures/Cebu Kawasan Falls 1.jfif', description: 'Turquoise multi-tiered falls ideal for canyoneering and swimming.' },
+      { name: 'Awao Falls', region: 'Davao de Oro', category: 'land', image: 'Land Adventures/Davao de Oro.jfif', description: 'A hidden cascade framed by lush forest and a refreshing natural pool.' },
+      { name: 'Samal Island', region: 'Davao del Norte', category: 'island', image: 'Interface/Samal 1.jpg', description: 'Island hopping, white-sand coves, and clear water.' },
+      { name: 'Siargao Island', region: 'Surigao del Norte', category: 'island', image: 'Interface/Siargao 1.jpg', description: 'Surf culture, sea caves, and palm-lined lagoons.' },
+      { name: 'Balabac Islands', region: 'Palawan', category: 'island', image: 'Interface/Palawan 2.jpg', description: 'Remote sandbars and untouched reefs at the edge of the country.' },
+      { name: 'Panglao Island', region: 'Bohol', category: 'island', image: 'Island and Sea Adventures/Snorkeling.jpg', description: 'Powdery beaches, dolphin watching, and vibrant marine life.' },
+      { name: 'El Nido', region: 'Palawan', category: 'custom', image: 'Island and Sea Adventures/El Nido 1.jfif', description: 'Island escapes and scenic lagoons, tailored to your schedule.' },
+      { name: 'Bohol, Chocolate Hills', region: 'Bohol', category: 'custom', image: 'Interface/Bohol 1.jpg', description: 'Chocolate Hills, tarsiers, and countryside tours.' },
+      { name: 'Banaue Rice Terraces', region: 'Ifugao', category: 'custom', image: 'Interface/Banaue 1.jpg', description: 'Ancient rice terraces and living cultural experiences.' },
+      { name: 'Davao City', region: 'Davao Region', category: 'custom', image: 'Interface/Davao 1.jpg', description: 'Nature attractions and local adventures right at home.' }
+    ];
+
+    const categories = {
+      all: 'All',
+      eco: 'Eco-Stay',
+      land: 'Land',
+      island: 'Island & Sea',
+      custom: 'Custom'
+    };
+
+    const fallbacks = {
+      eco: 'linear-gradient(135deg, #1f4d2e, #8fcf8a)',
+      land: 'linear-gradient(135deg, #2f7a45, #d6c98f)',
+      island: 'linear-gradient(135deg, #1c6e8c, #a8e0d6)',
+      custom: 'linear-gradient(135deg, #4a8c5c, #f0d9a0)'
+    };
+
+    let activeCategory = 'all';
+
+    const chips = document.querySelector('#chips');
+    const grid = document.querySelector('#dgrid');
+    const search = document.querySelector('#search');
+    const noResults = document.querySelector('#none');
+
+    chips.innerHTML = Object.entries(categories).map(([key, label]) =>
+      `<button class="chip${key === activeCategory ? ' on' : ''}" type="button" data-category="${key}">${label}</button>`
+    ).join('');
+
+    function imageUrl(relativePath) {
+      return 'Canva%20Images/' + relativePath.split('/').map(encodeURIComponent).join('/');
+    }
+
+    function renderDestinations() {
+      const query = search.value.trim().toLowerCase();
+      const filtered = destinations.filter(destination =>
+        (activeCategory === 'all' || destination.category === activeCategory) &&
+        `${destination.name} ${destination.region}`.toLowerCase().includes(query)
+      );
+
+      grid.innerHTML = filtered.map(destination => `
+        <article class="destination-card"
+          tabindex="0"
+          style="--image:url('${imageUrl(destination.image)}');--fallback:${fallbacks[destination.category]}">
+          <div class="destination-card-content">
+            <span class="tag">${categories[destination.category]}</span>
+            <h3>${destination.name}</h3>
+            <small>📍 ${destination.region}</small>
+            <p>${destination.description}</p>
+          </div>
+        </article>
+      `).join('');
+
+      noResults.hidden = filtered.length !== 0;
+      chips.querySelectorAll('.chip').forEach(chip =>
+        chip.classList.toggle('on', chip.dataset.category === activeCategory)
+      );
+    }
+
+    chips.addEventListener('click', event => {
+      const chip = event.target.closest('[data-category]');
+      if (!chip) return;
+      activeCategory = chip.dataset.category;
+      renderDestinations();
+    });
+
+    search.addEventListener('input', renderDestinations);
+    renderDestinations();
+  </script>
+</body>
+</html>
